@@ -1,0 +1,13 @@
+# deal-scout thematic slices — optional `--theme <name>` narrows a broad mode to one thesis.
+# A theme is just a keyword set; a candidate is on-theme if any keyword appears in its
+# name/what/sector. Add your own. `--theme "free text words"` also works (ad-hoc keywords).
+
+themes:
+  green-hydrogen: [hydrogen, electrolyser, electrolysis, electrolyzer, ammonia, "fuel cell", "green h2"]
+  energy-storage: [battery, storage, "thermal storage", grid, "long-duration", cell, anode, cathode]
+  critical-minerals: [mineral, copper, lithium, nickel, cobalt, "rare earth", mining, metallurg, refining, ore]
+  carbon-capture: [carbon capture, co2, ccus, adsorbent, "direct air", dac, sequestration, capture, flue]
+  sustainable-materials: [material, cement, concrete, leather, textile, "bio-based", biomaterial, plastic, coating]
+  agri-food: [agri, farming, food, livestock, methane, soil, crop, aquaculture, protein, fertiliser]
+  mobility-transport: [ev, "electric vehicle", charging, mobility, transport, fleet, maritime, aviation]
+  climate-resilience: ["earth observation", satellite, wildfire, bushfire, monitoring, mrv, disaster, "remote sensing"]

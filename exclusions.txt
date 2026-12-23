@@ -1,0 +1,18 @@
+# deal-scout exclusions — EXAMPLE
+#
+# Two buckets, each under a "# ----" header. Names are matched case-insensitively with
+# word boundaries (so "Accel" will not match "accelerator"). Replace these examples with the
+# target fund's actual portfolio and the tier-1 backers you want to treat as "already obvious".
+#
+# ---- Portfolio (companies the fund already holds — never resurface) ----
+# (add the fund's portfolio company names here, one per line)
+example-portfolio-company-one
+example-portfolio-company-two
+#
+# ---- Tier-1 backers (a company they have led or backed counts as "already obvious") ----
+Sequoia
+Andreessen Horowitz
+Accel
+Tiger Global
+SoftBank
+Y Combinator

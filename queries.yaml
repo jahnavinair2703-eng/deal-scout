@@ -1,0 +1,50 @@
+# deal-scout search-driven discovery (Layer 2).
+# Seeds x templates x geos (x theme) are turned into search queries, run through Google
+# Programmable Search (Custom Search JSON API) or Brave Search, and the result URLs become
+# dynamic sources fed into the same fetch->extract pipeline. This is how the source set 10x's
+# without hand-curating URLs. Enable with --search; needs a search key (see README).
+
+# Readable geo term used in queries
+geo_terms:
+  au_nz: "Australia OR New Zealand"
+  sea: "Southeast Asia"
+  india: "India"
+
+# Query templates. {seed}=program name, {geo}=geo term, {mode}=climate|tech, {theme}=theme term
+templates:
+  - "{seed} 2026 cohort startups {geo}"
+  - "{seed} 2026 portfolio {mode} startup {geo}"
+  - "{seed} accelerator 2026 companies {geo} {theme}"
+  - "{seed} grant recipients 2026 {geo} startup"
+  - "{seed} demo day 2026 startups {geo}"
+  - "new {mode} startup {geo} 2026 {seed} {theme}"
+
+# Program seeds — combined per geo (common + geo-specific)
+seeds_common: [Antler, Startmate, "Entrepreneur First", SOSV, "500 Global", Techstars,
+               "Plug and Play", "New Energy Nexus", "Third Derivative", Carbon13, EnergyLab,
+               "Creative Destruction Lab"]
+seeds_au_nz: [Startmate, EnergyLab, "Cicada Innovations", "Main Sequence", CSIRO, ARENA,
+              "Breakthrough Victoria", Uniseed, KiwiNet, "Icehouse Ventures", "Outset Ventures",
+              Skalata, "Stone and Chalk", UNSW, Monash, "University of Melbourne", ANU]
+seeds_sea: ["Enterprise Singapore", SGInnovate, "New Energy Nexus", GenZero, "Liveability Challenge",
+            AppWorks, Iterative, "Golden Gate Ventures", Betatron, "Tenity", "NUS Enterprise",
+            NTUitive, "A*STAR", "Cradle Fund", MRANTI, BRIN]
+seeds_india: ["T-Hub", "Social Alpha", Villgro, "Avaana Capital", "Speciale Invest", IISc,
+              "IIT Madras Incubation Cell", "C-CAMP", "Startup India", BIRAC, "NSRCEL",
+              "Karnataka ELEVATE", "Axilor Ventures", "100X.VC"]
+
+# Theme terms appended when --theme is set (mirrors themes.yaml)
+theme_terms:
+  green-hydrogen: ["green hydrogen"]
+  energy-storage: ["battery storage"]
+  critical-minerals: ["critical minerals"]
+  carbon-capture: ["carbon capture"]
+  sustainable-materials: ["sustainable materials"]
+  agri-food: ["agritech"]
+  mobility-transport: ["EV charging"]
+  climate-resilience: ["climate resilience"]
+
+# Result hosts to SKIP (aggregators / paywalls / social — not source pages to extract from)
+skip_hosts: [linkedin, twitter, x.com, facebook, instagram, youtube, crunchbase, pitchbook,
+             tracxn, dealroom, wikipedia, cbinsights, zoominfo, glassdoor, indeed, reddit,
+             medium.com, bloomberg, ft.com]

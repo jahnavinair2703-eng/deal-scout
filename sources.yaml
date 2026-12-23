@@ -1,0 +1,95 @@
+# deal-scout source registry
+# Each entry is a directly-fetchable PUBLIC page (no search API needed).
+# mode: climate | generalist | both   geo: au_nz | sea | india
+# Add/remove URLs freely — this file is the discovery surface for the standalone tool.
+# Keep to permitted public pages. No LinkedIn, no anti-bot bypass.
+
+sources:
+  # ---------- CLIMATE · AU/NZ ----------
+  - name: EnergyLab Climate Solutions Accelerator (cohort)
+    url: https://energylab.org.au/blog/from-ai-to-algae-ten-startups-join-energylab-to-scale-australias-climate-tech/
+    mode: climate
+    geo: au_nz
+  - name: ESD News — 2026 Climate Solutions Accelerator
+    url: https://esdnews.com.au/2026-climate-solutions-accelerator-startups-announced/
+    mode: climate
+    geo: au_nz
+  - name: ARENA — accelerator selects climate hardware startups
+    url: https://arena.gov.au/news/arena-backed-accelerator-selects-hardware-climate-tech-startups/
+    mode: climate
+    geo: au_nz
+  - name: Startup Daily — Startmate Summer '26 cohort
+    url: https://www.startupdaily.net/topic/funding/here-are-19-startups-sharing-in-2-28-million-as-part-of-the-summer-26-startmate-accelerator/
+    mode: both
+    geo: au_nz
+  # ---------- CLIMATE · SEA ----------
+  - name: Eco-Business — Liveability Challenge 2026 finalists
+    url: https://www.eco-business.com/news/eight-global-climate-tech-start-ups-to-vie-for-s4m-in-funding-at-the-liveability-challenge-2026/
+    mode: climate
+    geo: sea
+  - name: Eco-Business — Liveability Challenge 2026 winners
+    url: https://www.eco-business.com/news/electrified-carbon-capture-and-methanol-to-power-technologies-win-the-liveability-challenge-2026/
+    mode: climate
+    geo: sea
+  - name: New Energy Nexus — SEA women-led climate cohort (26 startups)
+    url: https://www.newenergynexus.com/news/women-led-startups-southeast-asia/
+    mode: climate
+    geo: sea
+  - name: EnterpriseSG — Breakthrough Energy Fellows SEA cohort
+    url: https://www.enterprisesg.gov.sg/resources/media-centre/media-releases/2025/october/mr04625_five-new-climate-tech-startups-join-breakthrough-energy-fellows
+    mode: climate
+    geo: sea
+
+  # ---------- CLIMATE · INDIA (expansion) ----------
+  - name: Social Alpha — Top 15 clean energy startups
+    url: https://www.socialalpha.org/announcement/top-15-clean-energy-start-ups-addressing-issues-of-climate-change-energy-access-and-efficiency-in-india-announced-by-social-alpha-and-tata-trusts/
+    mode: climate
+    geo: india
+  - name: Villgro — Climate Tech Incubator
+    url: https://villgro.org/climatetechincubator/
+    mode: climate
+    geo: india
+
+  # ---------- MORE CLIMATE · AU/NZ ----------
+  - name: EnergyLab — Scaleup program
+    url: https://energylab.org.au/programs/scaleup/
+    mode: climate
+    geo: au_nz
+  - name: Startup Daily — accelerator tag
+    url: https://www.startupdaily.net/topic/accelerator/
+    mode: both
+    geo: au_nz
+  - name: RenewEconomy — homepage
+    url: https://reneweconomy.com.au/
+    mode: climate
+    geo: au_nz
+  - name: KiwiNet — success stories (NZ spinouts)
+    url: https://kiwinet.org.nz/SuccessStories
+    mode: climate
+    geo: au_nz
+
+  # ---------- MORE CLIMATE · SEA ----------
+  - name: New Energy Nexus — news
+    url: https://www.newenergynexus.com/new_tag/news/
+    mode: climate
+    geo: sea
+  - name: e27 — homepage
+    url: https://e27.co/
+    mode: both
+    geo: sea
+
+  # ---------- MORE CLIMATE · INDIA (expansion) ----------
+  - name: Inc42 — cleantech tag
+    url: https://inc42.com/tag/cleantech/
+    mode: climate
+    geo: india
+
+  # ---------- GENERALIST · APAC ----------
+  - name: CSIRO Main Sequence — portfolio
+    url: https://www.csiro.au/en/work-with-us/funding-programs/funding/Main-Sequence
+    mode: generalist
+    geo: au_nz
+  - name: SGInnovate — portfolio
+    url: https://www.sginnovate.com/our-portfolio
+    mode: generalist
+    geo: sea
