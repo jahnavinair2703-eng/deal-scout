@@ -93,3 +93,70 @@ sources:
     url: https://www.sginnovate.com/our-portfolio
     mode: generalist
     geo: sea
+
+  # ========== EXPANSION ADDS (Dec 2026) — evergreen cohort/portfolio/tag hubs ==========
+  # ---------- GENERALIST · AU/NZ ----------
+  - name: Startmate — accelerator cohorts (evergreen listing)
+    url: https://startmate.com/accelerator
+    mode: both
+    geo: au_nz
+  - name: Startmate — Summer '26 cohort
+    url: https://startmate.com/writing/meet-our-summer26-accelerator-cohort
+    mode: both
+    geo: au_nz
+  - name: Blackbird Ventures — about & portfolio
+    url: https://www.blackbird.vc/about-blackbird
+    mode: both
+    geo: au_nz
+
+  # ---------- GENERALIST · SEA ----------
+  - name: AppWorks — investments (portfolio)
+    url: https://appworks.tw/investments
+    mode: both
+    geo: sea
+  - name: AppWorks — accelerator cohort intros (startups tag)
+    url: https://appworks.tw/tag/startups/
+    mode: both
+    geo: sea
+  - name: Google for Startups Accelerator — Southeast Asia
+    url: https://startup.google.com/intl/cloud/programs/accelerator/southeast-asia/
+    mode: both
+    geo: sea
+  - name: KrASIA — Alibaba Cloud x KrASIA Global Startup Accelerator demo day
+    url: https://kr-asia.com/alibaba-x-krasia-global-startup-accelerator-launches-demo-day
+    mode: both
+    geo: sea
+
+  # ---------- GENERALIST · INDIA (expansion) ----------
+  - name: 100X.VC — latest cohort (Inc42 list)
+    url: https://inc42.com/buzz/meet-the-18-startups-backed-by-100x-vc-in-its-12th-cohort
+    mode: both
+    geo: india
+  - name: Entrepreneur India — 100X.VC cohort topic (evergreen)
+    url: https://www.entrepreneur.com/en-in/topic/100x-vc
+    mode: both
+    geo: india
+  - name: YourStory — funding tag (raise news)
+    url: https://yourstory.com/tag/funding
+    mode: both
+    geo: india
+  - name: Inc42 — funded startups in Hyderabad list
+    url: https://inc42.com/lists/list-of-startups-in-hyderabad/
+    mode: both
+    geo: india
+
+  # ---------- CLIMATE · SEA ----------
+  - name: New Energy Nexus — renewable energy tech tag
+    url: https://www.newenergynexus.com/new_tag/renewable-energy-tech
+    mode: climate
+    geo: sea
+
+  # ---------- CLIMATE · INDIA (expansion) ----------
+  - name: Green Climate Fund — backing India's climate innovators (Avaana portfolio)
+    url: https://www.greenclimate.fund/about/news-and-updates/stories/backing-indias-climate-innovators-how-gcf-equity-powering-next-generation-climate-startups
+    mode: climate
+    geo: india
+  - name: AIC T-Hub — sustainability cohort (23 startups)
+    url: https://www.inkl.com/news/23-startups-selected-for-aic-t-hub-s-sustainability-cohort-in-hyderabad
+    mode: climate
+    geo: india

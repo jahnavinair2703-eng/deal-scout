@@ -1,5 +1,5 @@
-﻿#!/usr/bin/env python3
-"""deal-scout â€” self-working APAC startup sourcing tool.
+#!/usr/bin/env python3
+"""deal-scout — self-working APAC startup sourcing tool.
 
 Default engine is the Claude API (best quality: real founder pedigree, sharp rationale,
 and judgment-based exclusion of already-obvious companies). Pass --offline for a free,
@@ -15,11 +15,11 @@ mark new/returning -> write md + csv.
     python deal_scout.py --climate --dry-run       # fetch only
 
 LLM creds: ANTHROPIC_API_KEY or an `ant auth login` profile. Model via DEAL_SCOUT_MODEL
-(default claude-opus-5; set claude-sonnet-5 / claude-haiku-4-5 for cheaper runs).
+(default claude-sonnet-5-6; set another current Claude model to trade cost for depth).
 Offline mode is dependency-free (optional `pip install spacy` improves recall).
 Optional: GITHUB_TOKEN raises GitHub API limit (60/hr -> 5000/hr).
 
-State (portable, alongside this file): .cache/ (fetched HTML, TTL) Â· .state/seen.jsonl (memory).
+State (portable, alongside this file): .cache/ (fetched HTML, TTL) · .state/seen.jsonl (memory).
 Permitted public sources only. No LinkedIn scraping, no anti-bot bypass, no paid data.
 """
 from __future__ import annotations
@@ -52,9 +52,7 @@ STATE = HERE / ".state"
 SEEN = STATE / "seen.jsonl"
 DB_PATH = HERE / "deal_scout.db"
 CACHE_TTL = 24 * 3600
-MODEL = os.environ.get("DEAL_SCOUT_MODEL", "claude-opus-5")
-GEMINI_MODEL = os.environ.get("DEAL_SCOUT_GEMINI_MODEL", "gemini-2.0-flash")
-ENGINE = "claude"  # set in main(): offline | claude | gemini
+MODEL = os.environ.get("DEAL_SCOUT_MODEL", "claude-sonnet-5-6")
 UA = "Mozilla/5.0 (deal-scout research bot; contact: deal-scout)"
 YEAR = datetime.now().year
 
@@ -109,6 +107,17 @@ def load_sources(mode: str, geos: list[str]) -> list[dict]:
     data = yaml.safe_load((HERE / "sources.yaml").read_text(encoding="utf-8"))
     return [s for s in data.get("sources", [])
             if s.get("mode") in (mode, "both") and s.get("geo") in geos]
+
+
+def load_fixtures() -> list[dict]:
+    """Bundled sample pages for `--demo`: read from disk, never the network."""
+    fdir = HERE / "fixtures"
+    return [
+        {"name": "GreenLoop Climate Accelerator - 2026 Cohort", "geo": "au_nz", "mode": "climate",
+         "url": "fixture://greenloop_cohort_2026.html", "_path": fdir / "greenloop_cohort_2026.html"},
+        {"name": "Clean Energy Innovation Grant - 2026 Awardees", "geo": "sea", "mode": "climate",
+         "url": "fixture://clean_energy_grant_2026.html", "_path": fdir / "clean_energy_grant_2026.html"},
+    ]
 
 
 def load_themes() -> dict[str, list[str]]:
@@ -291,15 +300,15 @@ def db_record_run(c, run_id, ts, mode, theme, engine, geos, n):
 
 def db_dump() -> None:
     if not DB_PATH.exists():
-        print("no database yet â€” run deal_scout first.")
+        print("no database yet — run deal_scout first.")
         return
     c = db_open()
     tot = c.execute("SELECT COUNT(*) n FROM companies").fetchone()["n"]
-    print(f"deal_scout.db Â· {tot} companies Â· "
+    print(f"deal_scout.db · {tot} companies · "
           f"{c.execute('SELECT COUNT(*) n FROM runs').fetchone()['n']} runs\n")
     print(f"{'best':>4}  {'seen':>4}  {'geo':<6} company")
     for r in c.execute("SELECT * FROM companies ORDER BY best_score DESC LIMIT 40"):
-        print(f"{r['best_score']:>4}  {r['runs']:>4}  {r['geo']:<6} {r['name']}  â€” {r['signal']}")
+        print(f"{r['best_score']:>4}  {r['runs']:>4}  {r['geo']:<6} {r['name']}  — {r['signal']}")
     c.close()
 
 
@@ -387,7 +396,9 @@ def extract_offline(html: str, source: dict) -> list[dict]:
     found: dict[str, dict] = {}
 
     def add(name: str, website: str = ""):
-        name = re.sub(r"\s+", " ", name).strip(" .,-â€“â€”|")
+        name = re.sub(r"\s+", " ", name).strip(" .,-–—|")
+        if ". " in name:  # drop a leading fragment captured from the previous sentence
+            name = name.split(". ")[-1].strip()
         if _bad_name(name):
             return
         k = norm_name(name)
@@ -406,8 +417,8 @@ def extract_offline(html: str, source: dict) -> list[dict]:
         if 1 <= len(label.split()) <= 5 and not _bad_name(label):
             add(label, f"{urlparse(href).scheme}://{host}")
 
-    # 2. "Name â€” description" / "Name, which builds/develops ..." list patterns
-    for m in re.finditer(r"([A-Z][\w&.\-]*(?:\s+[A-Z0-9][\w&.\-]*){0,3})\s*[â€”â€“]\s+[a-z]", text):
+    # 2. "Name — description" / "Name, which builds/develops ..." list patterns
+    for m in re.finditer(r"([A-Z][\w&.\-]*(?:\s+[A-Z0-9][\w&.\-]*){0,3})\s*[—–]\s+[a-z]", text):
         add(m.group(1))
     for m in re.finditer(r"\b([A-Z][\w&.\-]*(?:\s+[A-Z0-9][\w&.\-]*){0,3}),?\s+"
                          r"(?:which|a startup|develops|builds|makes|is developing|has developed)\b", text):
@@ -441,7 +452,7 @@ def extract_offline(html: str, source: dict) -> list[dict]:
 
 # ---------------------------------------------------------------- offline scoring
 def score_offline(cands: list[dict], mode: str, geos: list[str]) -> list[dict]:
-    """Transparent rules-based founder-first scoring â€” no model, no API."""
+    """Transparent rules-based founder-first scoring — no model, no API."""
     for c in cands:
         blob = " ".join(str(c.get(k, "")) for k in
                         ("name", "what", "signal", "founder", "sector", "traction_evidence")).lower()
@@ -647,10 +658,10 @@ def write_outputs(kept: list[dict], mode: str, funnel: str, engine: str):
     md = HERE / "deal-scout-shortlist.md"
     cols = ["Rank", "Score", "New", "Company", "Geo", "Founded", "Founder", "Signal",
             "GitHub", "Hiring", "Why non-obvious", "Outreach", "Source"]
-    lines = [f"# deal-scout shortlist â€” {mode} mode Â· {engine} Â· {now_iso()}", "", funnel, "",
+    lines = [f"# deal-scout shortlist: {mode} mode · {engine} · {now_iso()}", "", funnel, "",
              "| " + " | ".join(cols) + " |", "|" + "|".join(["---"] * len(cols)) + "|"]
     for i, c in enumerate(kept, 1):
-        gh = f"{c['github']['repo']} ({c['github']['stars']}â˜…,{c['github'].get('commit_accel') or '?'}x)" if c.get("github") else ""
+        gh = f"{c['github']['repo']} ({c['github']['stars']}★,{c['github'].get('commit_accel') or '?'}x)" if c.get("github") else ""
         hr = f"{c['hiring']['role_mentions']} roles" if c.get("hiring") else ""
         row = [i, c["_score"], "NEW" if c.get("is_new") else "", c["name"], c.get("source_geo", ""),
                c.get("founded_year", ""), c.get("founder", ""), c.get("signal", ""), gh, hr,
@@ -691,6 +702,7 @@ def main():
     ap.add_argument("--n", type=int, default=10)
     ap.add_argument("--min", type=int, default=50)
     ap.add_argument("--offline", action="store_true", help="free/no-API fallback (weaker judgment); default uses the Claude API")
+    ap.add_argument("--demo", action="store_true", help="zero-setup demo: run the full pipeline offline on bundled sample pages (no API key, no network)")
     ap.add_argument("--dry-run", action="store_true", help="fetch only")
     ap.add_argument("--no-github", action="store_true")
     ap.add_argument("--no-hiring", action="store_true")
@@ -703,13 +715,17 @@ def main():
         db_dump()
         return
 
+    if args.demo:  # zero-setup: fully offline over bundled fixtures, no key, no network
+        args.offline = args.no_db = args.no_github = args.no_hiring = True
+        print("deal-scout --demo · offline engine · bundled sample pages · no API key, no network\n")
+
     mode = "generalist" if args.generalist else "climate"
     geos = [g.strip() for g in args.geo.split(",")]
     engine = "offline" if args.offline else "llm"
     theme_label, theme_kws = resolve_theme(args.theme)
     excl = load_exclusions()
-    sources = load_sources(mode, geos)
-    if args.search:
+    sources = load_fixtures() if args.demo else load_sources(mode, geos)
+    if args.search and not args.demo:
         have = {s["url"] for s in sources}
         for d in harvest_search(mode, geos, theme_label, args.max_searches):
             if d["url"] not in have:
@@ -718,11 +734,11 @@ def main():
     use_db = not args.no_db
     conn = db_open() if use_db else None
     seen_before = db_seen(conn) if use_db else load_seen()
-    print(f"deal-scout Â· {mode}{'/' + theme_label if theme_label else ''} Â· {engine} Â· "
-          f"geos={geos} Â· {len(sources)} sources Â· {len(seen_before)} in db")
+    print(f"deal-scout · {mode}{'/' + theme_label if theme_label else ''} · {engine} · "
+          f"geos={geos} · {len(sources)} sources · {len(seen_before)} in db")
 
     if engine == "llm" and not args.dry_run:
-        try:  # free auth ping â€” validates creds before any paid work / traceback
+        try:  # free auth ping — validates creds before any paid work / traceback
             client().messages.count_tokens(
                 model=MODEL, messages=[{"role": "user", "content": "ping"}])
         except Exception as e:  # noqa: BLE001
@@ -735,7 +751,10 @@ def main():
     cands: list[dict] = []
     for s in sources:
         print(f"- {s['name']}")
-        html = fetch_url(s["url"], use_cache=not args.no_cache)
+        if s.get("_path"):  # --demo: bundled fixture, read from disk (no network)
+            html = Path(s["_path"]).read_text(encoding="utf-8", errors="ignore")
+        else:
+            html = fetch_url(s["url"], use_cache=not args.no_cache)
         if not html:
             continue
         if args.dry_run:
@@ -763,7 +782,7 @@ def main():
         hit = excluded(c, excl)
         (dropped if hit else survivors).append(c)
 
-    # theme filter (optional) â€” narrow a broad mode to one thesis slice
+    # theme filter (optional) — narrow a broad mode to one thesis slice
     off_theme = 0
     if theme_kws:
         on = []
@@ -804,7 +823,7 @@ def main():
 
     new_count = sum(1 for c in kept if c.get("is_new"))
     theme_bit = f" -> {off_theme} off-theme" if theme_kws else ""
-    funnel = (f"_Funnel{' Â· theme=' + theme_label if theme_label else ''}: {len(cands)} raw -> "
+    funnel = (f"_Funnel{' · theme=' + theme_label if theme_label else ''}: {len(cands)} raw -> "
               f"{len(deduped)} deduped -> {len(dropped)} excluded{theme_bit} -> {len(kept)} "
               f"shortlisted (>= {args.min}); {new_count} new since last run._")
     print("\n" + funnel)
